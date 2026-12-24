@@ -44,9 +44,10 @@ public class ProductTests extends BaseClass {
     //public static final String GET_PRODUCTS_BY_SORR ="/product?sort={order}";
     @Test
     public void testGetPRODUCTSBYSORT(){
-        int sort= configReader.getIntProperty("sort");
-        given().queryParam("sort",sort)
-                .when().put(Routes.GET_PRODUCTS_BY_SORT)
+        String  sort= configReader.getProperty("sort");
+        given().log().all().queryParam("sort",sort)
+                .when().get(Routes.GET_PRODUCTS_BY_SORT)
+                .then().log().all().statusCode(200);
 
 
 
