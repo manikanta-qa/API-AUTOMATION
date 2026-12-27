@@ -1,11 +1,18 @@
 package testcases;
 
+import io.restassured.response.Response;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 import routes.Routes;
 
+import java.util.Arrays;
+
 import static io.restassured.RestAssured.given;
 
+
 public class ProductTests extends BaseClass {
+    private String[] actualCategories;
+
 
     //1) Test to Retrive all products
     @Test
@@ -43,17 +50,43 @@ public class ProductTests extends BaseClass {
 
     //public static final String GET_PRODUCTS_BY_SORR ="/product?sort={order}";
     @Test
-    public void testGetPRODUCTSBYSORT(){
-        String  sort= configReader.getProperty("sort");
-        given().log().all().queryParam("sort",sort)
+    public void testGetPRODUCTSBYSORT() {
+        String sort = configReader.getProperty("sort");
+        given().queryParam("sort", sort)
                 .when().get(Routes.GET_PRODUCTS_BY_SORT)
-                .then().log().all().statusCode(200);
-
+                .then().statusCode(200);
 
 
     }
 
-}
+    //public static final String GET_ALL_CATEGORY= "/products/categories";
+    @Test
+    public void testGetAllCAtegories() {
+        actualCategories = given()
+                .when()
+                .get(Routes.GET_ALL_CATEGORY)
+                .then()
+                .statusCode(200)
+                .extract()
+                .as(String[].class);
 
+        System.out.println(Arrays.toString(actualCategories));
 
+    }
 
+    //public static final String  GET_PRODUCTS_BY_CATEGORY= "/products/category/{category}";
+    @Test(dependsOnMethods = {"testGetAllCAtegories"})
+    public void testGetPRODUCTBYCATEGORY() {
+
+        try {
+            for (String category : actualCategories) {
+                Response ProductslistByCategory = given().log().all().pathParam("category", category).
+                        when().get(Routes.GET_PRODUCTS_BY_CATEGORY)
+                        .then().statusCode(200).extract().response();
+                System.out.println(ProductslistByCategory);
+            }
+            } catch(Exception e){
+                throw new RuntimeException("Category field is null", e);
+            }
+        }
+    }
