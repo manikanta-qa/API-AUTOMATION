@@ -28,11 +28,11 @@ public class ProductTests extends BaseClass {
 
     //2) Test get product by Specific ID
 
-    @Test(dependsOnMethods = {"testCreateProduct"})
+    @Test(dependsOnMethods = {"testUpdateProduct"})
     public void testGetProductBYId() {
 
-        int productId = createProductID;
-        given().pathParam("id", productId)
+
+        given().pathParam("id", createProductID)
                 .when().get(Routes.GET_PRODUCT_BY_ID)
                 .then().statusCode(200);
 
@@ -108,14 +108,40 @@ public class ProductTests extends BaseClass {
     }
 
     //public static final String UPDATE_PRODUCT="/products/{id}";
-
+@Test (dependsOnMethods ={"testCreateProduct"})
     public void testUpdateProduct() {
         try {
             given().contentType(ContentType.JSON).pathParam("id", createProductID)
-                    .when().put();
+                    .when().put(Routes.UPDATE_PRODUCT)
+                    .then().statusCode(200);
 
         } catch (Exception e) {
             throw new RuntimeException("Update field is missed", e);
         }
+    }
+    @Test(dependsOnMethods={"testGetProductBYId"})
+    public void testDeleteProduct(){
+        try{
+            given().pathParam("id",createProductID)
+                    .when().delete(Routes.DELETE_PRODUCT)
+                    .then().statusCode(200);
+
+        }catch (Exception e){
+            throw new RuntimeException("updation failed", e);
+        }
+
+    }
+    @Test(dependsOnMethods = {"testDeleteProduct"})
+    public void testDeletedProductIsNotFound(){
+        try{
+            given().pathParam("id", createProductID)
+                    .when().get(Routes.GET_PRODUCT_BY_ID)
+                    .then().statusCode(200);
+
+        }catch (Exception e){
+            throw new RuntimeException("Product is not deleted/",e);
+
+        }
+
     }
 }

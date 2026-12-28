@@ -21,12 +21,20 @@ public class ProductsRequestPayload {
         String imageUrl = "https://your-test-image-host/path/test-product.png";
         String category = categories[random.nextInt(categories.length)];
 
-        Product pr = new Product(title,price,description,category,imageUrl);
-        return pr;
+        Product product = new Product(title,price,description,category,imageUrl);
+        return product;
 
 
+    }
+    public static Product updatePayload(){
+        String updatedTitle = faker.commerce().productName();
+        Double updatedPrice = Double.parseDouble(faker.commerce().price());
+        String updatedDescription = faker.lorem().sentence();
+        String updatedImageUrl= "https://your-test-image-host/path/test-product.png";
+        String updatedCategory =categories[random.nextInt(categories.length)];
 
-
+        Product product1 = new Product(updatedTitle,updatedPrice,updatedDescription,updatedImageUrl,updatedCategory);
+        return product1;
 
 
     }
