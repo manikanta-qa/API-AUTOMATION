@@ -2,6 +2,7 @@ package payloads;
 
 import com.github.javafaker.Faker;
 import pojo.Product;
+import utils.ConfigReader;
 
 import java.util.Random;
 
@@ -17,10 +18,10 @@ public class ProductsRequestPayload {
         String title = faker.commerce().productName();
         double price = Double.parseDouble(faker.commerce().price());
         String description = faker.lorem().sentence();
-        String imageUrl = "";
+        String imageUrl = "https://your-test-image-host/path/test-product.png";
         String category = categories[random.nextInt(categories.length)];
 
-        Product pr = new Product(title,price,description,imageUrl,category);
+        Product pr = new Product(title,price,description,category,imageUrl);
         return pr;
 
 
